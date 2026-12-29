@@ -1,0 +1,1148 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <title>Sala — Luna</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://luna.zelchi.com/room/" />
+    <meta property="og:title" content="Entrar na sala — compartilhamento de tela da Luna" />
+    <meta property="og:description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta property="og:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta property="og:image:secure_url" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1350" />
+    <meta property="og:image:alt" content="Compartilhamento de tela da Luna" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://luna.zelchi.com/room/" />
+    <meta name="twitter:title" content="Entrar na sala — compartilhamento de tela da Luna" />
+    <meta name="twitter:description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta name="twitter:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta name="twitter:image:alt" content="Compartilhamento de tela da Luna" />
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/style.css?v=38" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+</head>
+
+<body class="room">
+    <div id="gate" class="gate">
+        <header class="lobby-bar gate-bar">
+            <div class="lobby-bar-brand">
+                <img class="brand-mark small" src="../assets/moon.svg" alt="" width="64" height="64" />
+            </div>
+
+            <div class="lobby-bar-side">
+                <button type="button" id="bar-profile" class="bar-profile" title="Seu perfil" aria-label="Seu perfil">
+                    <span id="bar-avatar" class="avatar"></span>
+                </button>
+            </div>
+        </header>
+
+        <div id="gate-loader" class="gate-loader" hidden aria-label="Carregando">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span
+                  class="dot"></span>
+        </div>
+        <form id="gate-form" class="card stack" autocomplete="off" onsubmit="return false">
+            <div class="gate-brand">
+                <img class="logo" src="../assets/moon.svg" alt="" width="64" height="64" />
+            </div>
+            <h1 id="gate-title" class="gate-heading">Entrar na sala</h1>
+
+            <button type="button" id="gate-copy-code" class="chip gate-code-chip" title="Copiar link de convite"
+                    aria-label="Copiar link de convite" hidden>
+                <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <strong id="gate-code-letters">······</strong>
+            </button>
+
+            <p id="gate-sub" class="gate-desc" hidden></p>
+
+            <div id="gate-room-card" class="gate-room-card" hidden>
+                <div class="gate-host-row">
+                    <div class="gate-host-left">
+                        <span id="gate-host-avatar" class="avatar gate-host-avatar"></span>
+                        <div class="gate-host-info">
+                            <div class="gate-host-title">
+                                <span id="gate-host-name" class="gate-host-name"></span>
+                                <span class="gate-host-crown" title="Anfitrião">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="13"
+                                         height="13">
+                                        <path d="M2 19h20v2H2zM3 7l5 5 4-7 4 7 5-5v10H3z" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gate-host-media">
+                        <span id="gate-host-share" class="gate-media-icon is-active" title="Compartilhamento de tela"
+                              hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" width="15" height="15">
+                                <rect x="2" y="4" width="20" height="13" rx="2" />
+                                <path d="M8 21h8M12 17v4M12 13.5V7m0 0L9.6 9.4M12 7l2.4 2.4" />
+                            </svg>
+                        </span>
+                        <span id="gate-host-mic" class="gate-media-icon is-muted" title="Microfone silenciado">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" width="15" height="15">
+                                <line x1="2" y1="2" x2="22" y2="22" />
+                                <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2" />
+                                <path d="M5 10v2a7 7 0 0 0 10.5 6.07" />
+                                <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" />
+                                <path d="M9 9v3a3 3 0 0 0 5.12 2.12" />
+                                <line x1="12" y1="19" x2="12" y2="23" />
+                                <line x1="8" y1="23" x2="16" y2="23" />
+                            </svg>
+                        </span>
+                        <span id="gate-host-deafened" class="gate-media-icon is-deafened" title="Sem áudio" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" width="15" height="15">
+                                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                                <path
+                                      d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                                <line x1="2" y1="2" x2="22" y2="22" stroke-width="2.2" />
+                            </svg>
+                        </span>
+                        <span id="gate-host-camera" class="gate-media-icon is-active" title="Câmera" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" width="15" height="15">
+                                <path d="M23 7l-7 5 7 5V7z" />
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+                <div id="gate-members-row" class="gate-members-row">
+                    <div class="gate-members-left">
+                        <svg class="gate-members-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" width="15" height="15">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="9" cy="7" r="4" />
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                        </svg>
+                        <span id="gate-members-text" class="gate-members-text">nenhuma outra pessoa</span>
+                    </div>
+                    <svg id="gate-members-chevron" class="gate-members-chevron" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                         width="14"
+                         height="14" hidden>
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </div>
+                <div id="gate-members-list" class="gate-members-list" hidden></div>
+            </div>
+
+            <input id="gate-name" type="hidden" />
+
+            <button id="gate-submit" class="btn btn-primary btn-block" type="submit">Entrar na sala →</button>
+            <p id="gate-error" class="error" role="alert" hidden></p>
+        </form>
+    </div>
+    <script>
+        (() => {
+            var params = new URLSearchParams(location.search);
+            if (!params.has('create') && !params.has('go')) return;
+            document.documentElement.dataset.autostart = '1';
+            document.getElementById('gate').classList.add('working');
+            document.getElementById('gate-loader').hidden = false;
+
+            setTimeout(() => {
+                if (document.documentElement.dataset.roomReady === '1') return;
+                document.getElementById('gate').classList.remove('working');
+                document.getElementById('gate-loader').hidden = true;
+                var error = document.getElementById('gate-error');
+                if (!error) return;
+                error.textContent = 'A Luna não conseguiu terminar de carregar. Atualize a página e, se o problema continuar, verifique se algum bloqueador de conteúdo está interferindo.';
+                error.hidden = false;
+            }, 20000);
+        })();
+    </script>
+
+    <header id="topbar" class="topbar" hidden>
+        <div class="topbar-side topbar-left">
+            <img class="brand-mark small" src="../assets/moon.svg" alt="" width="64" height="64" />
+            <button id="copy-link" class="chip" title="Copiar link de convite" aria-label="Copiar link de convite">
+                <svg class="chip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                </svg>
+                <strong id="room-code">······</strong>
+            </button>
+            <button id="enable-audio" class="chip chip-accent" hidden>Ativar áudio</button>
+        </div>
+        <div class="topbar-side topbar-right">
+            <button id="flip-camera" class="chip chip-icon-btn phone-only" title="Alternar câmera"
+                    aria-label="Alternar câmera"
+                    hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12a10 10 0 0 1 16.5-7.6L21 7" />
+                    <polyline points="21 3 21 7 17 7" />
+                    <path d="M22 12a10 10 0 0 1-16.5 7.6L3 17" />
+                    <polyline points="3 21 3 17 7 17" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+            </button>
+            <button id="audio-output" class="chip chip-icon-btn phone-only" title="Saída de áudio"
+                    aria-label="Saída de áudio"
+                    aria-haspopup="listbox" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5 6 9H2v6h4l5 4z" />
+                    <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+                    <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+                </svg>
+            </button>
+            <button id="toggle-people" class="chip chip-icon-btn" aria-pressed="true" title="Pessoas"
+                    aria-label="Pessoas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+            </button>
+            <button id="toggle-chat" class="chip chip-icon-btn" aria-pressed="true" title="Bate-papo"
+                    aria-label="Bate-papo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+            </button>
+            <button id="toggle-settings" class="chip chip-icon-btn" aria-pressed="false" title="Configurações"
+                    aria-label="Configurações">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+            </button>
+            <button id="mobile-sidebar-toggle" class="chip chip-icon-btn mobile-only" aria-expanded="false" title="Menu"
+                    aria-label="Menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6" />
+                    <line x1="4" y1="12" x2="20" y2="12" />
+                    <line x1="4" y1="18" x2="20" y2="18" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="output-menu" class="dock-dropdown topbar-menu" hidden>
+        <h2 class="dock-sheet-title">Saída de áudio</h2>
+        <div id="output-list" role="listbox" aria-label="Saída de áudio"></div>
+    </div>
+
+    <main id="stage" class="stage" hidden>
+        <div id="grid" class="grid"></div>
+        <div id="empty" class="empty">
+            <p class="empty-text">Nada acontecendo por enquanto</p>
+        </div>
+    </main>
+
+    <div id="sheet-backdrop" class="sheet-backdrop"></div>
+    <div id="dock-sheet-backdrop" class="dock-sheet-backdrop" hidden></div>
+    <aside id="sidebar" class="sidebar" hidden>
+        <div id="resize-x" class="resizer-x" role="separator" aria-orientation="vertical"
+             aria-label="Redimensionar painel lateral" title="Arraste para redimensionar"></div>
+        <section id="people-panel" class="panel">
+            <h2>Pessoas</h2>
+            <ul id="people" class="people"></ul>
+        </section>
+        <div id="resize-y" class="resizer-y" role="separator" aria-orientation="horizontal"
+             aria-label="Redimensionar Pessoas e Bate-papo" title="Arraste para redimensionar" hidden></div>
+        <section id="chat-panel" class="panel">
+            <h2>Bate-papo</h2>
+            <ol id="messages" class="messages"></ol>
+            <div id="chat-empty" class="chat-empty" aria-hidden="true">
+                <svg class="chat-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                <p class="chat-empty-title">Ainda não há mensagens</p>
+                <p class="chat-empty-sub">Comece a conversa por aqui.</p>
+            </div>
+            <form id="chat-form" class="chat-form" autocomplete="off" onsubmit="return false">
+                <input id="chat-input" class="chat-input" type="text" maxlength="500"
+                       placeholder="enviar mensagem à sala..."
+                       aria-label="Enviar mensagem à sala..." />
+                <button id="chat-send" class="btn chat-send-btn" type="submit" title="Enviar mensagem"
+                        aria-label="Enviar mensagem">
+                    <svg class="chat-send-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 3l20 9-20 9 3-7 9-2-9-2-3-7z" />
+                    </svg>
+                </button>
+            </form>
+        </section>
+    </aside>
+
+    <div id="mobile-sidebar-backdrop" class="mobile-sidebar-backdrop" hidden></div>
+    <aside id="mobile-sidebar" class="mobile-sidebar" aria-label="Pessoas e configurações" hidden>
+        <div class="mobile-sidebar-header">
+            <div class="mobile-sidebar-title-wrap">
+                <h2 class="mobile-sidebar-title">Pessoas</h2>
+            </div>
+            <button type="button" id="mobile-sidebar-close" class="profile-close-btn mobile-sidebar-close"
+                    title="Fechar"
+                    aria-label="Fechar painel de pessoas">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+        <div id="mobile-people-slot" class="mobile-sidebar-content"></div>
+        <div class="mobile-sidebar-footer">
+            <button type="button" id="mobile-settings-btn" class="mobile-settings-btn" title="Configurações"
+                    aria-label="Configurações">
+                <svg class="mobile-settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                          d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg>
+                <span class="mobile-settings-label">Configurações</span>
+                <svg class="mobile-settings-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <div id="controls" class="dock" hidden>
+        <div id="share-menu" class="dock-menu" hidden>
+            <h2 class="dock-sheet-title">Compartilhar sua tela</h2>
+
+            <div id="share-live" hidden>
+                <button type="button" id="share-stop" class="dock-menu-item dock-menu-action is-danger">
+                    <svg class="dock-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="13" rx="2" />
+                        <path d="M8 21h8M12 17v4M3 3l18 18" />
+                    </svg>
+                    <span class="dock-menu-label">Parar compartilhamento</span>
+                </button>
+                <button type="button" id="share-change" class="dock-menu-item dock-menu-action">
+                    <svg class="dock-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="13" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                        <path d="M8.5 9.5h7l-2.2-2.2M15.5 12.5h-7l2.2 2.2" />
+                    </svg>
+                    <span class="dock-menu-label">Alterar transmissão</span>
+                </button>
+                <div class="dock-menu-divider" role="separator"></div>
+            </div>
+
+            <button type="button" id="share-quality-row" class="dock-menu-item dock-menu-action has-submenu"
+                    aria-haspopup="menu" aria-expanded="false">
+                <svg class="dock-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+                    <path d="M1.5 14h5M9.5 8h5M17.5 16h5" />
+                </svg>
+                <span class="dock-menu-label">Qualidade da transmissão</span>
+                <span class="dock-menu-value" id="share-quality-value"></span>
+                <svg class="dock-menu-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 6 6 6-6 6" />
+                </svg>
+            </button>
+
+            <div class="share-modes" id="share-modes" role="radiogroup" aria-label="Qualidade da transmissão">
+                <p class="share-group-title">Qualidade da transmissão</p>
+                <div class="share-card">
+                    <button type="button" class="share-mode" role="radio" data-key="720" aria-checked="false">
+                        <svg class="share-mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+                            <path d="M10.5 18.5h3" />
+                        </svg>
+                        <span class="share-mode-text">
+                            <span class="share-mode-name">Padrão</span>
+                            <span class="share-mode-sub">Equilíbrio entre qualidade e desempenho (720p, 30 FPS)</span>
+                        </span>
+                        <span class="share-radio" aria-hidden="true"></span>
+                    </button>
+                    <button type="button" class="share-mode" role="radio" data-key="1080-60" aria-checked="false">
+                        <svg class="share-mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12.5 5H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6.5" />
+                            <circle cx="8" cy="10" r="1.5" />
+                            <path d="m19 14.5-3.1-3.1a2 2 0 0 0-2.8 0L5.5 19.5" />
+                            <path d="M19 1q.6 3.4 4 4-3.4.6-4 4-.6-3.4-4-4 3.4-.6 4-4z" fill="currentColor"
+                                  stroke-width="1.2" />
+                        </svg>
+                        <span class="share-mode-text">
+                            <span class="share-mode-name">Alta qualidade</span>
+                            <span class="share-mode-sub">Para vídeos e jogos (1080p, 60 FPS)</span>
+                        </span>
+                        <span class="share-radio" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+
+            <select id="quality" class="sr-only" aria-hidden="true" tabindex="-1">
+                <option value="720">720p · 30 FPS</option>
+                <option value="720-60">720p · 60 FPS</option>
+                <option value="1080" selected>1080p · 30 FPS</option>
+                <option value="1080-60">1080p · 60 FPS</option>
+                <option value="max-30">Original · 30 FPS</option>
+                <option value="max">Original · 60 FPS</option>
+            </select>
+
+            <p class="share-group-title share-audio-title">Áudio da transmissão</p>
+            <label class="dock-menu-item dock-menu-action" id="system-audio-row">
+                <svg class="dock-menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <span class="dock-menu-label">Compartilhar áudio da transmissão</span>
+                <input id="system-audio" type="checkbox" checked class="dock-menu-check is-switch" />
+            </label>
+
+            <div class="share-audio-source" id="share-audio-source-row" hidden>
+                <label class="share-audio-source-label" for="share-audio-device">Monitor de áudio (sistema)</label>
+                <select id="share-audio-device" class="share-audio-select" aria-label="Monitor de áudio do sistema">
+                    <option value="">Automático (navegador)</option>
+                </select>
+            </div>
+
+            <button type="button" id="share-confirm" class="btn btn-primary btn-block dock-sheet-confirm">
+                Compartilhar tela
+            </button>
+        </div>
+
+        <div id="camera-menu" class="dock-menu" hidden>
+            <div class="dock-menu-header">
+                <span class="dock-menu-label-header">Dispositivo de câmera</span>
+            </div>
+            <div id="camera-devices-list" class="dock-menu-list"></div>
+        </div>
+
+        <div class="dock-group" id="voice-group">
+            <button id="mic" class="dock-btn dock-wide is-muted" aria-pressed="true" title="Ativar microfone (M)">
+                <svg class="icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2.5" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7" />
+                </svg>
+                <svg class="icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2.5" width="6" height="11" rx="3" />
+                    <path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7M3 3l18 18" />
+                </svg>
+                <span class="sr-only" id="mic-label">Microfone silenciado</span>
+            </button>
+            <button id="deafen" class="dock-btn dock-wide" aria-pressed="false" title="Desativar áudio (D)">
+                <svg class="icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path
+                          d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                </svg>
+                <svg class="icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                    <path
+                          d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                    <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" stroke-width="2.2" />
+                </svg>
+                <span class="sr-only" id="deafen-label">Desativar áudio</span>
+            </button>
+        </div>
+
+        <div class="dock-group" id="media-group">
+            <button id="camera-options" class="dock-btn dock-caret" aria-expanded="false" aria-controls="camera-menu"
+                    title="Opções da câmera">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6" />
+                </svg>
+                <span class="sr-only">Opções da câmera</span>
+            </button>
+            <button id="camera" class="dock-btn dock-wide" aria-pressed="false" title="Ativar câmera (C)">
+                <svg class="icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22.5 7.5l-6 4.5 6 4.5V7.5z" />
+                    <rect x="2.5" y="5" width="14" height="14" rx="2" ry="2" />
+                </svg>
+                <svg class="icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22.5 7.5l-6 4.5 6 4.5V7.5z" />
+                    <rect x="2.5" y="5" width="14" height="14" rx="2" ry="2" />
+                    <line x1="2.5" y1="2" x2="22.5" y2="22" />
+                </svg>
+                <span class="sr-only" id="camera-label">Câmera desligada</span>
+            </button>
+            <button id="share-options" class="dock-btn dock-caret" aria-expanded="false" aria-controls="share-menu"
+                    title="Opções de compartilhamento" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6" />
+                </svg>
+                <span class="sr-only">Opções de compartilhamento</span>
+            </button>
+            <button id="share" class="dock-btn dock-wide" title="Compartilhar sua tela">
+                <svg class="icon-idle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="13" rx="2" />
+                    <path d="M8 21h8M12 17v4M12 13.5V7m0 0L9.6 9.4M12 7l2.4 2.4" />
+                </svg>
+                <svg class="icon-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="13" rx="2" />
+                    <path d="M8 21h8M12 17v4M3 3l18 18" />
+                </svg>
+                <span class="sr-only" id="share-label">Compartilhar tela</span>
+            </button>
+        </div>
+
+        <button id="leave" class="dock-btn dock-round dock-danger" title="Sair da sala">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                      d="M12 9.5c-1.9 0-3.7.3-5.4.9v3.05c0 .5-.29.95-.74 1.16l-2.2 1.03a1.3 1.3 0 0 1-1.5-.28l-1.6-1.68a1.3 1.3 0 0 1 0-1.83C3.4 9.4 7.4 7.8 12 7.8s8.6 1.6 11.44 4.05a1.3 1.3 0 0 1 0 1.83l-1.6 1.68a1.3 1.3 0 0 1-1.5.28l-2.2-1.03a1.28 1.28 0 0 1-.74-1.16V10.4c-1.7-.6-3.5-.9-5.4-.9z" />
+            </svg>
+            <span class="sr-only">Sair</span>
+        </button>
+    </div>
+
+    <div id="profile-popup" class="profile-popup" role="dialog" aria-modal="true" aria-label="Perfil do usuário" hidden>
+        <div class="profile-popup-backdrop" id="profile-popup-backdrop"></div>
+        <div class="profile-popup-card" id="profile-popup-card">
+            <button type="button" id="profile-popup-close" class="profile-close-btn" aria-label="Fechar perfil">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+
+            <div class="profile-popup-banner-wrap">
+                <div id="profile-popup-banner" class="profile-popup-banner"></div>
+            </div>
+
+            <div class="profile-popup-header">
+                <div class="profile-popup-avatar-wrap">
+                    <span id="profile-popup-avatar" class="avatar avatar-popup"></span>
+                </div>
+            </div>
+
+            <div class="profile-popup-body">
+                <div class="profile-popup-identity">
+                    <div class="profile-popup-name-row">
+                        <span id="profile-popup-name" class="profile-popup-name"></span>
+                        <div id="profile-popup-badges" class="profile-popup-badges"></div>
+                    </div>
+                </div>
+
+                <div id="profile-popup-volume-section" class="profile-popup-volume" hidden>
+                    <div class="profile-popup-volume-header">
+                        <span class="profile-popup-volume-title">Volume do usuário</span>
+                        <span id="profile-popup-volume-val" class="profile-popup-volume-val">100%</span>
+                    </div>
+                    <div class="profile-popup-volume-row">
+                        <button type="button" id="profile-popup-volume-mute" class="tile-btn tile-volume-btn"
+                                title="Silenciar usuário">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                            </svg>
+                        </button>
+                        <input id="profile-popup-volume-slider" type="range" min="0" max="100" value="100"
+                               class="tile-volume-slider" style="--slider-pct: 100%;" />
+                    </div>
+                </div>
+
+                <div class="profile-popup-actions">
+                    <button type="button" id="profile-popup-edit-btn"
+                            class="btn btn-secondary btn-block profile-popup-btn"
+                            hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                        </svg>
+                        <span>Editar perfil</span>
+                    </button>
+                    <button type="button" id="profile-popup-kick-btn" class="btn btn-danger btn-block profile-popup-btn"
+                            hidden>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                            <circle cx="8.5" cy="7" r="4" />
+                            <line x1="18" y1="8" x2="23" y2="13" />
+                            <line x1="23" y1="8" x2="18" y2="13" />
+                        </svg>
+                        <span>Remover da sala</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-view" class="profile-modal" role="dialog" aria-modal="true" aria-label="Perfil" hidden>
+        <div class="profile-modal-backdrop" id="profile-view-backdrop"></div>
+
+        <div class="profile-modal-dialog">
+            <div class="profile-card">
+                <button type="button" id="profile-view-close" class="profile-close-btn" aria-label="Fechar perfil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="profile-banner-container">
+                    <div id="profile-view-banner" class="profile-banner"></div>
+                </div>
+
+                <div class="profile-header-content">
+                    <div class="profile-avatar-wrapper">
+                        <span id="profile-view-avatar" class="avatar avatar-xl"></span>
+                    </div>
+                </div>
+
+                <div class="profile-card-body">
+                    <div class="profile-view-identity">
+                        <span id="profile-view-name" class="profile-view-name"></span>
+                        <div id="profile-view-badges" class="profile-popup-badges"></div>
+                    </div>
+
+
+                    <div id="profile-view-volume-section" class="profile-popup-volume" hidden>
+                        <div class="profile-popup-volume-header">
+                            <span class="profile-popup-volume-title">Volume do usuário</span>
+                            <span id="profile-view-volume-val" class="profile-popup-volume-val">100%</span>
+                        </div>
+                        <div class="profile-popup-volume-row">
+                            <button type="button" id="profile-view-volume-mute" class="tile-btn tile-volume-btn"
+                                    title="Silenciar usuário">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                                </svg>
+                            </button>
+                            <input id="profile-view-volume-slider" type="range" min="0" max="100" value="100"
+                                   class="tile-volume-slider" style="--slider-pct: 100%;" />
+                        </div>
+                    </div>
+
+                    <div id="profile-view-actions" class="profile-popup-actions profile-modal-actions" hidden>
+                        <button type="button" id="profile-view-kick-btn"
+                                class="btn btn-danger btn-block profile-popup-btn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="8.5" cy="7" r="4" />
+                                <line x1="18" y1="8" x2="23" y2="13" />
+                                <line x1="23" y1="8" x2="18" y2="13" />
+                            </svg>
+                            <span>Remover</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-modal" class="profile-modal" role="dialog" aria-modal="true" aria-label="Editar perfil" hidden>
+        <div class="profile-modal-backdrop" id="profile-modal-backdrop"></div>
+
+        <div class="profile-modal-dialog">
+            <div class="profile-card" id="profile-card">
+                <button type="button" id="profile-modal-close" class="profile-close-btn"
+                        aria-label="Fechar editor de perfil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="profile-banner-container">
+                    <div id="profile-modal-banner" class="profile-banner"></div>
+                    <div class="profile-banner-overlay">
+                        <button type="button" id="banner-change-btn" class="avatar-action" title="Alterar banner"
+                                aria-label="Alterar banner">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                      d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.4-2h7.8l1.4 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                                <circle cx="12" cy="13" r="3.4" />
+                            </svg>
+                        </button>
+                        <button type="button" id="banner-clear-btn" class="avatar-action" title="Remover banner"
+                                aria-label="Remover banner" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                      d="M4 7h16M10 7V5h4v2M6.5 7l.9 12.1A1 1 0 0 0 8.4 20h7.2a1 1 0 0 0 1-.9L17.5 7M10 11v5M14 11v5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <input id="banner-file" type="file" accept="image/*" class="sr-only" />
+                </div>
+
+                <div class="profile-header-content">
+                    <div class="profile-avatar-wrapper">
+                        <span id="profile-modal-avatar" class="avatar avatar-xl"></span>
+                        <div class="profile-avatar-overlay">
+                            <button type="button" id="profile-avatar-change" class="avatar-action"
+                                    title="Alterar imagem"
+                                    aria-label="Alterar imagem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                          d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.4-2h7.8l1.4 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                                    <circle cx="12" cy="13" r="3.4" />
+                                </svg>
+                            </button>
+                            <button type="button" id="profile-avatar-clear" class="avatar-action" title="Remover imagem"
+                                    aria-label="Remover imagem" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                          d="M4 7h16M10 7V5h4v2M6.5 7l.9 12.1A1 1 0 0 0 8.4 20h7.2a1 1 0 0 0 1-.9L17.5 7M10 11v5M14 11v5" />
+                                </svg>
+                            </button>
+                        </div>
+                        <input id="profile-avatar-file" type="file" accept="image/*" class="sr-only" />
+                    </div>
+                </div>
+
+                <div class="profile-card-body">
+                    <label class="field">
+                        <span>Nome de exibição</span>
+                        <input id="profile-modal-name" type="text" maxlength="32" placeholder="Seu nome" />
+                    </label>
+
+
+                    <div class="profile-modal-actions">
+                        <button type="button" id="profile-modal-save" class="btn btn-primary btn-block">Aplicar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="share-setup" class="profile-modal share-setup" role="dialog" aria-modal="true"
+         aria-label="Compartilhamento de tela"
+         hidden>
+        <div class="profile-modal-backdrop" data-close></div>
+        <div class="profile-modal-dialog">
+            <div class="share-setup-card">
+                <div class="share-setup-body" id="share-setup-options">
+                    <p class="share-setup-label">Resolução</p>
+                    <div class="share-segments" role="radiogroup" aria-label="Resolução">
+                        <button type="button" class="share-segment" role="radio" data-res="720"
+                                aria-checked="false">720p</button>
+                        <button type="button" class="share-segment" role="radio" data-res="1080"
+                                aria-checked="false">1080p</button>
+                        <button type="button" class="share-segment" role="radio" data-res="max"
+                                aria-checked="false">Original</button>
+                    </div>
+
+                    <p class="share-setup-label">Taxa de quadros</p>
+                    <div class="share-segments" role="radiogroup" aria-label="Taxa de quadros">
+                        <button type="button" class="share-segment" role="radio" data-fps="30" aria-checked="false">30
+                            FPS</button>
+                        <button type="button" class="share-segment" role="radio" data-fps="60" aria-checked="false">60
+                            FPS</button>
+                    </div>
+
+                    <label class="share-setup-toggle">
+                        <span class="share-setup-toggle-name">Compartilhar áudio da transmissão</span>
+                        <input type="checkbox" id="share-setup-audio" class="dock-menu-check" />
+                    </label>
+
+                    <div class="share-setup-audio-device" id="share-setup-audio-device-wrap" hidden>
+                        <label class="share-setup-label" for="share-setup-audio-device">Monitor de áudio do sistema</label>
+                        <select id="share-setup-audio-device" class="share-audio-select"
+                                aria-label="Monitor de áudio do sistema" hidden>
+                            <option value="">Automático (navegador)</option>
+                        </select>
+                        <button type="button" id="share-audio-unlock" class="share-audio-unlock" hidden>
+                            Detectar monitores de áudio (PipeWire/PulseAudio)
+                        </button>
+                    </div>
+                </div>
+
+                <footer class="share-setup-foot">
+                    <span class="share-setup-summary" id="share-setup-summary" aria-live="polite"></span>
+                    <button type="button" class="btn btn-primary" id="share-setup-go">Compartilhar tela</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="profile-modal" role="dialog" aria-modal="true" aria-label="Configurações" hidden>
+        <div class="profile-modal-backdrop" id="settings-backdrop"></div>
+        <div class="profile-modal-dialog">
+            <div class="settings-card">
+                <div class="settings-bar">
+                    <button type="button" id="settings-back" class="settings-bar-btn" aria-label="Fechar configurações">
+                        <svg class="settings-bar-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                        <svg class="settings-bar-icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
+                    </button>
+                    <h2 class="settings-bar-title" id="settings-bar-title">Configurações</h2>
+                </div>
+
+                <nav class="settings-nav" aria-label="Seções de configurações">
+                    <div class="settings-nav-head">
+                        <button type="button" id="settings-profile" class="settings-profile">
+                            <span id="settings-profile-avatar" class="avatar settings-profile-avatar"></span>
+                            <span class="settings-profile-text">
+                                <span id="settings-profile-name" class="settings-profile-name">Visitante</span>
+                                <span class="settings-profile-sub">
+                                    Editar perfil
+                                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                        <path
+                                              d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" />
+                                    </svg>
+                                </span>
+                            </span>
+                        </button>
+
+                        <label class="settings-search">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7" />
+                                <line x1="20" y1="20" x2="16.2" y2="16.2" />
+                            </svg>
+                            <input id="settings-search" type="search" placeholder="Buscar" autocomplete="off"
+                                   spellcheck="false" aria-label="Buscar configurações" />
+                        </label>
+                    </div>
+
+                    <h2 class="settings-title">Configurações</h2>
+                    <p class="settings-search-empty" id="settings-search-empty" hidden>Nenhuma configuração encontrada.
+                    </p>
+                    <button type="button" class="settings-tab is-active" data-section="settings-section-appearance">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="13.5" cy="6.5" r=".75" fill="currentColor" stroke="none" />
+                            <circle cx="17.5" cy="10.5" r=".75" fill="currentColor" stroke="none" />
+                            <circle cx="8.5" cy="7.5" r=".75" fill="currentColor" stroke="none" />
+                            <circle cx="6.5" cy="12.5" r=".75" fill="currentColor" stroke="none" />
+                            <path
+                                  d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.68-.75 1.68-1.68 0-.44-.17-.83-.44-1.12a1.6 1.6 0 0 1 1.2-2.7h1.97A5.6 5.6 0 0 0 22 10.94C22 6.03 17.5 2 12 2z" />
+                        </svg>
+                        <span>Aparência</span>
+                        <svg class="settings-tab-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+                    <button type="button" class="settings-tab" data-section="settings-section-av">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+                            <path d="M19 11a7 7 0 0 1-14 0" />
+                            <line x1="12" y1="18" x2="12" y2="22" />
+                        </svg>
+                        <span>Áudio e vídeo</span>
+                        <svg class="settings-tab-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6" />
+                        </svg>
+                    </button>
+
+                </nav>
+
+                <button type="button" id="settings-close" class="settings-close" aria-label="Fechar configurações">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="settings-body" id="settings-body">
+                    <section class="settings-section" id="settings-section-appearance">
+                        <h3 class="settings-heading">Aparência</h3>
+
+                        <div class="settings-field">
+                            <span class="settings-label">Temas predefinidos</span>
+                            <div class="theme-presets" role="radiogroup" aria-label="Tema">
+                                <button type="button" class="theme-preset" data-theme="light" role="radio"
+                                        aria-checked="false" title="Branco" aria-label="Branco">
+                                    <span class="theme-preset-swatch" data-preview="white"></span>
+                                    <svg class="theme-preset-check" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="theme-preset" data-theme="dark" role="radio"
+                                        aria-checked="true" title="Cinza" aria-label="Cinza">
+                                    <span class="theme-preset-swatch" data-preview="grey"></span>
+                                    <svg class="theme-preset-check" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="theme-preset" data-theme="oled" role="radio"
+                                        aria-checked="false" title="OLED" aria-label="OLED">
+                                    <span class="theme-preset-swatch" data-preview="oled"></span>
+                                    <svg class="theme-preset-check" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                                <button type="button" class="theme-preset" data-theme="system" role="radio"
+                                        aria-checked="false" title="Sincronizar com o dispositivo"
+                                        aria-label="Sincronizar com o dispositivo">
+                                    <span class="theme-preset-swatch" data-preview="system">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round" aria-hidden="true">
+                                            <polyline points="21 3 21 9 15 9" />
+                                            <polyline points="3 21 3 15 9 15" />
+                                            <path d="M20.5 9A9 9 0 0 0 5.6 5.6L3 8" />
+                                            <path d="M3.5 15A9 9 0 0 0 18.4 18.4L21 16" />
+                                        </svg>
+                                    </span>
+                                    <svg class="theme-preset-check" viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="3"
+                                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="20 6 9 17 4 12" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="settings-field">
+                            <span class="settings-label">Cor personalizada</span>
+                            <div class="theme-row">
+                                <button type="button" id="theme-reset" class="theme-swatch"
+                                        title="Sem cor" aria-label="Sem cor"></button>
+                                <input id="theme-hue" class="theme-hue" type="range" min="0" max="359" value="0"
+                                       aria-label="Cor personalizada" />
+                            </div>
+                            <p class="settings-hint">Aplica uma tonalidade às cores neutras do tema. O seletor restaura
+                                a cor
+                                original.</p>
+                        </div>
+                    </section>
+
+                    <section class="settings-section" id="settings-section-av" hidden>
+                        <h3 class="settings-heading">Áudio</h3>
+
+                        <div class="settings-grid">
+                            <div class="settings-field settings-device-field" data-search-group="devices">
+                                <span class="settings-label" id="mic-label">Microfone</span>
+                                <div class="dock-menu-select-wrap settings-picker" id="mic-picker">
+                                    <div class="dock-menu-item dock-menu-select" id="mic-trigger" role="button"
+                                         aria-haspopup="listbox" aria-expanded="false" aria-labelledby="mic-label"
+                                         tabindex="0">
+                                        <svg class="settings-picker-icon" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             aria-hidden="true">
+                                            <path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" />
+                                            <path d="M19 11a7 7 0 0 1-14 0" />
+                                            <line x1="12" y1="18" x2="12" y2="22" />
+                                        </svg>
+                                        <span class="dock-menu-title" id="mic-value">Padrão do sistema</span>
+                                        <svg class="dock-menu-chevron" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </div>
+                                    <div class="dock-dropdown settings-dropdown" id="mic-dropdown" role="listbox"
+                                         aria-label="Microfone" hidden></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-field settings-device-field" data-search-group="devices">
+                                <span class="settings-label" id="speaker-label">Alto-falante</span>
+                                <div class="dock-menu-select-wrap settings-picker" id="speaker-picker">
+                                    <div class="dock-menu-item dock-menu-select" id="speaker-trigger" role="button"
+                                         aria-haspopup="listbox" aria-expanded="false" aria-labelledby="speaker-label"
+                                         tabindex="0">
+                                        <svg class="settings-picker-icon" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             aria-hidden="true">
+                                            <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+                                            <path
+                                                  d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
+                                        </svg>
+                                        <span class="dock-menu-title" id="speaker-value">Padrão do sistema</span>
+                                        <svg class="dock-menu-chevron" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor"
+                                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                             aria-hidden="true">
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </div>
+                                    <div class="dock-dropdown settings-dropdown" id="speaker-dropdown" role="listbox"
+                                         aria-label="Alto-falante" hidden></div>
+                                </div>
+                            </div>
+
+                            <div class="settings-field" data-search-group="volume">
+                                <span class="settings-label">Volume do microfone
+                                    <em id="input-volume-value" class="settings-value">100%</em></span>
+                                <input id="input-volume" class="settings-range" type="range" min="0" max="200" step="5"
+                                       value="100" style="--slider-pct: 50%;" aria-label="Volume do microfone" />
+                            </div>
+
+                            <div class="settings-field" data-search-group="volume">
+                                <span class="settings-label">Volume do alto-falante
+                                    <em id="output-volume-value" class="settings-value">100%</em></span>
+                                <input id="output-volume" class="settings-range" type="range" min="0" max="200" step="5"
+                                       value="100" style="--slider-pct: 50%;" aria-label="Volume do alto-falante" />
+                            </div>
+                        </div>
+
+                        <label class="settings-check-row">
+                            <span class="settings-check-text">
+                                <span class="settings-label">Sons</span>
+                                <span class="settings-hint">Entrada e saída da sala, mensagens e compartilhamento de
+                                    tela.</span>
+                            </span>
+                            <input id="room-sounds" type="checkbox" checked class="dock-menu-check is-switch" />
+                        </label>
+
+                        <h3 class="settings-heading">Vídeo</h3>
+
+                        <label class="settings-check-row">
+                            <span class="settings-check-text">
+                                <span class="settings-label">Reprodução</span>
+                                <span class="settings-hint">Equilibra atraso e tolerância a variações da rede.</span>
+                            </span>
+                            <select id="playout-profile" aria-label="Perfil de reprodução">
+                                <option value="balanced">Automático</option>
+                                <option value="interactive">Baixa latência</option>
+                                <option value="smooth">Mais estável</option>
+                            </select>
+                        </label>
+
+                        <label class="settings-check-row">
+                            <span class="settings-check-text">
+                                <span class="settings-label">Priorizar fluidez</span>
+                                <span class="settings-hint">Preserva FPS ajustando a resolução. Desative para
+                                    priorizar detalhes e reduzir FPS primeiro.</span>
+                            </span>
+                            <input id="fluidity" type="checkbox" checked class="dock-menu-check is-switch" />
+                        </label>
+
+                        <label class="settings-check-row">
+                            <span class="settings-check-text">
+                                <span class="settings-label">Prioridade alta de pacotes (QoS)</span>
+                                <span class="settings-hint">Solicita ao roteador e à rede que priorizem os pacotes de
+                                    transmissão e voz
+                                    em vez dos
+                                    downloads.</span>
+                            </span>
+                            <input id="packet-priority" type="checkbox" checked class="dock-menu-check is-switch" />
+                        </label>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reconnecting" class="gate gate-reconnecting" hidden role="status" aria-live="polite">
+        <div class="reconnect-card">
+            <img class="reconnect-mark" src="../assets/moon.svg" alt="" width="64" height="64" />
+            <p class="reconnect-text">Reconectando…</p>
+            <p class="reconnect-sub">Aguarde, a sala ainda está ativa.</p>
+        </div>
+    </div>
+
+    <div id="leaving" class="gate gate-leaving" hidden aria-label="Saindo da sala">
+        <div class="gate-loader">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span
+                  class="dot"></span>
+        </div>
+    </div>
+
+    <div id="closed" class="gate" hidden>
+        <div class="card">
+            <h1>Sala encerrada</h1>
+            <p class="tagline" id="closed-reason">O anfitrião saiu.</p>
+            <button id="back-to-start" class="btn btn-primary btn-block" type="button">Voltar ao início</button>
+        </div>
+    </div>
+
+    <p id="status" class="sr-only" role="status"></p>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="../javascript/config.js"></script>
+    <script src="../javascript/profile.js"></script>
+    <script src="../javascript/signal.js"></script>
+    <script src="../javascript/sounds.js"></script>
+    <script src="../javascript/media.js"></script>
+    <script src="../javascript/quality.js"></script>
+    <script src="../javascript/receiver.js"></script>
+    <script src="../javascript/mesh.js"></script>
+    <script src="../javascript/room-api.js"></script>
+    <script src="../javascript/room.js"></script>
+</body>
+
+</html>

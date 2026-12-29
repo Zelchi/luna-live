@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <title>Luna</title>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Entrar na sala — compartilhamento de tela da Luna" />
+    <meta property="og:description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta property="og:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <link rel="canonical" href="https://luna.zelchi.com/html/room.html" />
+    <script>
+        location.replace('./room.html' + location.search + location.hash);
+    </script>
+</head>
+
+<body>
+    <p><a id="continue" href="./room.html">Continuar para a sala</a></p>
+    <script>
+        var link = document.getElementById('continue');
+        link.href = './room.html' + location.search + location.hash;
+    </script>
+</body>
+
+</html>

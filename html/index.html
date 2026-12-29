@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <title>Luna</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://luna.zelchi.com/" />
+    <meta property="og:title" content="Luna — compartilhamento de tela e áudio" />
+    <meta property="og:description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta property="og:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta property="og:image:secure_url" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1350" />
+    <meta property="og:image:alt" content="Compartilhamento de tela da Luna" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://luna.zelchi.com/" />
+    <meta name="twitter:title" content="Luna — compartilhamento de tela e áudio" />
+    <meta name="twitter:description" content="Compartilhe sua tela em uma sala privada. Sem instalação, sem conta." />
+    <meta name="twitter:image" content="https://luna.zelchi.com/assets/luna-banner.png" />
+    <meta name="twitter:image:alt" content="Compartilhamento de tela da Luna" />
+    <script src="../javascript/theme.js"></script>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+</head>
+
+<body class="lobby">
+    <header class="lobby-bar">
+        <div class="lobby-bar-brand">
+            <img class="brand-mark small" src="../assets/moon.svg" alt="" width="64" height="64" />
+            <span>Luna</span>
+        </div>
+
+        <div class="lobby-bar-side">
+            <button type="button" id="bar-profile" class="bar-profile" title="Seu perfil" aria-label="Seu perfil">
+                <span id="bar-avatar" class="avatar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="lobby-main">
+        <div class="lobby-stage">
+            <section class="lobby-hero">
+                <header class="brand">
+                    <img class="logo" src="../assets/moon.svg" alt="" width="64" height="64" />
+                    <h1>Luna</h1>
+                </header>
+                <p class="tagline">Compartilhe sua tela e áudio com qualquer pessoa.<br />Ponto a ponto, sem instalação
+                    e sem
+                    conta.</p>
+
+                <form id="create-form" autocomplete="off" onsubmit="return false">
+                    <button class="btn btn-primary btn-block btn-hero" type="submit">
+                        <span>Criar uma sala</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="divider"><span>ou entrar em uma</span></div>
+
+                <form id="join-form" class="join-row" autocomplete="off" onsubmit="return false">
+                    <input id="code" class="code-input" type="text" maxlength="6" required
+                           placeholder="código da sala" aria-label="Código da sala" spellcheck="false" />
+                    <button class="btn join-go" type="submit">
+                        <span>Entrar</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                    </button>
+                </form>
+
+                <p id="error" class="error" role="alert" hidden></p>
+
+            </section>
+
+        </div>
+    </main>
+
+
+    <div id="profile-modal" class="profile-modal" role="dialog" aria-modal="true" aria-label="Editar perfil" hidden>
+        <div class="profile-modal-backdrop" id="profile-modal-backdrop"></div>
+
+        <div class="profile-modal-dialog">
+            <div class="profile-card" id="profile-card">
+                <button type="button" id="profile-modal-close" class="profile-close-btn"
+                        aria-label="Fechar editor de perfil">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+
+                <div class="profile-banner-container">
+                    <div id="profile-modal-banner" class="profile-banner"></div>
+                    <div class="profile-banner-overlay">
+                        <button type="button" id="banner-change-btn" class="avatar-action" title="Alterar banner"
+                                aria-label="Alterar banner">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                      d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.4-2h7.8l1.4 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                                <circle cx="12" cy="13" r="3.4" />
+                            </svg>
+                        </button>
+                        <button type="button" id="banner-clear-btn" class="avatar-action" title="Remover banner"
+                                aria-label="Remover banner" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round" aria-hidden="true">
+                                <path
+                                      d="M4 7h16M10 7V5h4v2M6.5 7l.9 12.1A1 1 0 0 0 8.4 20h7.2a1 1 0 0 0 1-.9L17.5 7M10 11v5M14 11v5" />
+                            </svg>
+                        </button>
+                    </div>
+                    <input id="banner-file" type="file" accept="image/*" class="sr-only" />
+                </div>
+
+                <div class="profile-header-content">
+                    <div class="profile-avatar-wrapper">
+                        <span id="profile-modal-avatar" class="avatar avatar-xl"></span>
+                        <div class="profile-avatar-overlay">
+                            <button type="button" id="profile-avatar-change" class="avatar-action"
+                                    title="Alterar imagem"
+                                    aria-label="Alterar imagem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                          d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.2l1.4-2h7.8l1.4 2h2.2A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z" />
+                                    <circle cx="12" cy="13" r="3.4" />
+                                </svg>
+                            </button>
+                            <button type="button" id="profile-avatar-clear" class="avatar-action" title="Remover imagem"
+                                    aria-label="Remover imagem" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round" aria-hidden="true">
+                                    <path
+                                          d="M4 7h16M10 7V5h4v2M6.5 7l.9 12.1A1 1 0 0 0 8.4 20h7.2a1 1 0 0 0 1-.9L17.5 7M10 11v5M14 11v5" />
+                                </svg>
+                            </button>
+                        </div>
+                        <input id="profile-avatar-file" type="file" accept="image/*" class="sr-only" />
+                    </div>
+                </div>
+
+                <div class="profile-card-body">
+                    <label class="field">
+                        <span>Nome de exibição</span>
+                        <input id="name" type="text" maxlength="32" placeholder="Seu nome" />
+                    </label>
+
+
+                    <div class="profile-modal-actions">
+                        <button type="button" id="profile-modal-save" class="btn btn-primary btn-block">Aplicar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../javascript/config.js"></script>
+    <script src="../javascript/profile.js"></script>
+    <script src="../javascript/lobby.js"></script>
+</body>
+
+</html>

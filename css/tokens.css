@@ -1,0 +1,67 @@
+:root {
+    --tint-h: 0;
+    --tint-s: 0%;
+    --tint-s-text: calc(var(--tint-s) / 3);
+    --hue-track: linear-gradient(to right,
+            hsl(0 65% 55%), hsl(60 65% 55%), hsl(120 65% 55%),
+            hsl(180 65% 55%), hsl(240 65% 55%), hsl(300 65% 55%), hsl(360 65% 55%));
+
+    --ink: 255 255 255;
+
+    --l0: 0%;
+    --ls: 1;
+    --lt0: 0%;
+    --lts: 1;
+
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
+    --sal: env(safe-area-inset-left, 0px);
+    --sar: env(safe-area-inset-right, 0px);
+
+    --bg: hsl(var(--tint-h) var(--tint-s) calc(var(--l0) + var(--ls) * 5.49%));
+    --bg-soft: hsl(var(--tint-h) var(--tint-s) calc(var(--l0) + var(--ls) * 9.02%));
+    --panel: hsl(var(--tint-h) var(--tint-s) calc(var(--l0) + var(--ls) * 11.76%));
+    --line: hsl(var(--tint-h) var(--tint-s) calc(var(--l0) + var(--ls) * 18.04%));
+    --text: hsl(var(--tint-h) var(--tint-s-text) calc(var(--lt0) + var(--lts) * 93.33%));
+    --muted: hsl(var(--tint-h) var(--tint-s-text) calc(var(--lt0) + var(--lts) * 61.96%));
+    --accent: hsl(var(--tint-h) var(--tint-s-text) calc(var(--lt0) + var(--lts) * 83.92%));
+    --accent-ink: hsl(var(--tint-h) var(--tint-s) calc(var(--l0) + var(--ls) * 7.84%));
+    --ok: hsl(var(--tint-h) var(--tint-s-text) calc(var(--lt0) + var(--lts) * 83.92%));
+    --danger: #ff6b6b;
+    --danger-hover: #ff8e8e;
+    --toast-bad: hsl(0 48% 24%);
+    --toast-bad-edge: hsl(0 55% 40% / 0.6);
+    --speaking: #23a55a;
+    --live: #7abaff;
+    --danger-strong: #c62828;
+    --danger-strong-hover: #d93636;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;
+}
+
+:root[data-theme="light"] .logo,
+:root[data-theme="light"] .brand-mark {
+    filter: grayscale(1) brightness(0);
+}
+
+:root[data-theme="light"] {
+    --l0: 100%;
+    --ls: -1;
+    --lt0: 100%;
+    --lts: -1;
+    --ink: 0 0 0;
+    --danger: #c62828;
+    --danger-hover: #b71c1c;
+    --toast-bad: hsl(0 72% 91%);
+    --toast-bad-edge: hsl(0 60% 70% / 0.7);
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+    color-scheme: light;
+}
+
+:root[data-theme="oled"] {
+    --l0: -5.49%;
+    --shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
